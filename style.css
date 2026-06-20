@@ -103,6 +103,7 @@ header {
     -webkit-tap-highlight-color: transparent;
     visibility: visible;
     will-change: opacity, transform;
+    border-radius: 12px;
 }
 
 .product-card:nth-child(1) { animation-delay: 0.1s; }
@@ -184,6 +185,7 @@ header {
     font-weight: 700;
     margin-bottom: 10px;
     animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    border-radius: 20px;
 }
 
 .modal {
@@ -470,7 +472,7 @@ header {
     }
     
     .product-card {
-        border-radius: 8px;
+        border-radius: 10px;
     }
     
     .product-image {
