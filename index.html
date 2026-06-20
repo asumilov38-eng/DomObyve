@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дом Обувь - Каталог</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">ДОМ ОБУВЬ</div>
+            <div class="address">г. Вязники, ул. Краснофлотская, 2</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="filters" id="filters"></div>
+        <div class="products-grid" id="products"></div>
+    </main>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()"></span>
+            <div class="modal-gallery">
+                <img src="" alt="" id="modal-main-image">
+                <div class="modal-thumbnails" id="modal-thumbnails"></div>
+            </div>
+            <div class="modal-info">
+                <h2 id="modal-title"></h2>
+                <div class="modal-price" id="modal-price"></div>
+                <p id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
