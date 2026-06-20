@@ -145,6 +145,13 @@ header {
     letter-spacing: 1px;
 }
 
+.product-sizes-preview {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
 .product-name {
     font-size: 18px;
     font-weight: 600;
@@ -346,6 +353,52 @@ header {
     animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
 }
 
+#modal-sizes {
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.25s backwards;
+}
+
+.sizes-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.sizes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.size-chip {
+    padding: 10px 18px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 55px;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.size-chip:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.size-chip.selected {
+    background: #000;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -495,6 +548,11 @@ header {
         font-size: 15px;
         margin-bottom: 20px;
     }
+    .size-chip {
+    padding: 8px 14px;
+    font-size: 13px;
+    min-width: 48px;
+}
 }
 
 @media (max-width: 480px) {

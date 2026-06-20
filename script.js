@@ -34,6 +34,11 @@ function renderProducts() {
                     ${product.oldPrice ? `<span class="discount-badge">СКИДКА</span>` : ''}
                     <div class="product-category">${product.category}</div>
                     <div class="product-name">${product.name}</div>
+                    ${product.sizes && product.sizes.length > 0 ? `
+                        <div class="product-sizes-preview">
+                            Размеры: ${product.sizes.slice(0, 4).join(', ')}${product.sizes.length > 4 ? '...' : ''}
+                        </div>
+                    ` : ''}
                     <div class="product-price">
                         ${product.oldPrice ? `<span class="old-price">${product.oldPrice} ₽</span>` : ''}
                         ${product.price} ₽
@@ -64,9 +69,24 @@ function openModal(productId) {
         : `${product.price} ₽`;
     document.getElementById('modal-price').innerHTML = priceHtml;
     
-    const thumbsContainer = document.getElementById('modal-thumbnails');
+    // Размеры
+    const sizesContainer = document.getElementById('modal-sizes');
+    if (product.sizes && product.sizes.length > 0) {
+        sizesContainer.innerHTML = `
+            <div class="sizes-title">Размеры в наличии:</div>
+            <div class="sizes-grid">
+                ${product.sizes.map(size => `
+                    <div class="size-chip" onclick="selectSize(this)">${size}</div>
+                `).join('')}
+            </div>
+        `;
+        sizesContainer.style.display = 'block';
+    } else {
+        sizesContainer.innerHTML = '';
+        sizesContainer.style.display = 'none';
+    }
     
-    // Собираем все фото: основное + дополнительные
+    const thumbsContainer = document.getElementById('modal-thumbnails');
     const allImages = [product.mainImage, ...(product.images || [])];
     
     thumbsContainer.innerHTML = allImages.map((img, idx) => `
@@ -78,6 +98,13 @@ function openModal(productId) {
     const modal = document.getElementById('modal');
     modal.classList.add('show');
     document.body.style.overflow = 'hidden';
+}
+
+function selectSize(element) {
+    document.querySelectorAll('.size-chip').forEach(chip => {
+        chip.classList.remove('selected');
+    });
+    element.classList.add('selected');
 }
 
 function changeMainImage(src, element) {
